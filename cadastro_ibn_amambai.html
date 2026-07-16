@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Membro - IBN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        /* Fundo branco para a página toda */
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #333; }
+        
+        /* --- CONFIGURAÇÃO DE CORES --- */
+        /* Mude a cor aqui se quiser alterar o tom de azul */
+        :root {
+            --ibn-blue: #1e3a8a; /* Azul da Logo (Aprox. Blue-900) */
+            --ibn-blue-light: #dbeafe; /* Azul clarinho para bordas (Blue-100) */
+        }
+
+        /* Títulos com a Cor da Igreja */
+        .section-title { 
+            /* AQUI: Cor do texto dos títulos das seções */
+            color: var(--ibn-blue); 
+            border-bottom: 2px solid var(--ibn-blue-light); 
+            padding-bottom: 0.5rem; 
+            margin-bottom: 1rem; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em; 
+            font-size: 0.9rem; 
+        }
+
+        /* Estilo dos inputs */
+        input[type="text"], input[type="email"], input[type="date"], input[type="tel"], select, textarea {
+            width: 100%; 
+            border-radius: 0.375rem; 
+            border: 1px solid #e5e7eb; 
+            padding: 0.6rem 0.75rem; 
+            background-color: #f9fafb;
+            transition: all 0.2s;
+        }
+        /* Cor da borda quando clica no campo */
+        input:focus, textarea:focus, select:focus { 
+            outline: none; 
+            border-color: var(--ibn-blue); 
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); /* Sombra azulada */
+        }
+    </style>
+</head>
+<body class="pb-12">
+
+    <!-- Configuração do Telefone da Igreja -->
+    <!-- Ajuste: display:none para esconder, e comentário para identificar a dona do número -->
+    <div id="configPhone" data-phone="5567999768984" style="display:none;"></div> <!-- Pra Zuleide -->
+
+    <div class="max-w-4xl mx-auto min-h-screen sm:my-8">
+        
+        <!-- Cabeçalho -->
+        <!-- AQUI: border-blue-900 é a borda azul escura no topo -->
+        <div class="text-center p-6 border-b-4 border-blue-900 mb-6">
+            <div class="flex justify-center mb-4">
+                <!-- Carrega a logo -->
+                <img id="logoIgreja" src="logoibn.png" alt="Logo IBN" class="h-32 object-contain" 
+                     onerror="this.style.display='none'; document.getElementById('logoPlaceholder').style.display='inline-block';">
+                
+                <!-- Fallback (ícone) caso a imagem não carregue -->
+                <!-- AQUI: text-blue-900 e border-blue-900 -->
+                <div id="logoPlaceholder" class="hidden text-blue-900 p-4 border-4 border-blue-900 rounded-full">
+                    <i data-lucide="flame" class="w-12 h-12"></i>
+                </div>
+            </div>
+
+            <!-- AQUI: text-blue-900 muda o título principal para azul -->
+            <h1 class="text-3xl font-extrabold uppercase tracking-tight text-blue-900">Igreja Batista Nacional</h1>
+            <p class="italic text-gray-600 font-medium mt-1">“É Tempo de Recomeçar”</p>
+            <p class="text-sm text-gray-500 mt-2">Rua Elpídio Pereira da Rosa, 433 – Vila Jussara, CEP 79990-000, Amambai MS</p>
+	    <p class="text-sm text-gray-500 mt-2">CNPJ 07.558.136/0001-60</p>
+
+            
+            <!-- AQUI: Cores da etiqueta (bg-blue-50, text-blue-800, border-blue-200) -->
+            <div class="mt-6 inline-block border border-blue-200 bg-blue-50 text-blue-800 px-6 py-2 rounded-full text-sm font-bold tracking-wider uppercase">
+                Ficha de Cadastramento de Membros
+            </div>
+        </div>
+
+        <form id="cadastroForm" class="px-6 sm:px-12 space-y-10">
+            
+            <!-- Dados Pessoais -->
+            <section>
+                <h3 class="section-title flex items-center gap-2">
+                    <i data-lucide="user" class="w-5 h-5"></i> Dados Pessoais
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div class="md:col-span-8">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Nome Completo *</label>
+                        <input type="text" id="nome" required placeholder="Digite seu nome completo">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Sexo</label>
+                        <div class="flex gap-6 mt-2">
+                            <!-- AQUI: accent-blue-900 muda a cor da bolinha de seleção -->
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="sexo" value="M" class="mr-2 w-4 h-4 accent-blue-900"> Masculino</label>
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="sexo" value="F" class="mr-2 w-4 h-4 accent-blue-900"> Feminino</label>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-12 md:w-2/3">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Endereço</label>
+                        <input type="text" id="endereco" placeholder="Rua, Avenida...">
+                    </div>
+                    <div class="md:col-span-4 md:w-1/3">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Nº</label>
+                        <input type="text" id="numero">
+                    </div>
+
+                    <div class="md:col-span-5">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Bairro</label>
+                        <input type="text" id="bairro">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Cidade/UF</label>
+                        <input type="text" id="cidade" value="Caarapó/MS">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Data Nasc.</label>
+                        <input type="date" id="nascimento">
+                    </div>
+
+                    <div class="md:col-span-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Celular (WhatsApp) *</label>
+                        <!-- AQUI: border-blue-200 na borda do campo importante -->
+                        <input type="tel" id="celular" required placeholder="(67) 99999-9999" class="border-blue-200">
+                    </div>
+                    <div class="md:col-span-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Tel. Residencial</label>
+                        <input type="tel" id="tel_res">
+                    </div>
+                    <div class="md:col-span-12">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Cidade Natal</label>
+                        <input type="text" id="cidade_natal">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Família -->
+            <section>
+                <h3 class="section-title flex items-center gap-2">
+                    <i data-lucide="users" class="w-5 h-5"></i> Dados Familiares
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Estado Civil</label>
+                        <select id="estado_civil">
+                            <option value="">Selecione...</option>
+                            <option value="Solteiro(a)">Solteiro(a)</option>
+                            <option value="Casado(a)">Casado(a)</option>
+                            <option value="Viúvo(a)">Viúvo(a)</option>
+                            <option value="Divorciado(a)">Divorciado(a)</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Data Casamento</label>
+                        <input type="date" id="data_casamento">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Nome do Cônjuge</label>
+                        <input type="text" id="conjuge">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Nome do Pai</label>
+                        <input type="text" id="nome_pai">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Nome da Mãe</label>
+                        <input type="text" id="nome_mae">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Nome dos Filhos</label>
+                        <textarea id="filhos" rows="3" placeholder="Digite os nomes separados por vírgula..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vida Eclesiástica -->
+            <section>
+                <h3 class="section-title flex items-center gap-2">
+                    <i data-lucide="church" class="w-5 h-5"></i> Vida Eclesiástica
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Data Batismo</label>
+                        <input type="date" id="data_batismo">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Nome do Pastor</label>
+                        <input type="text" id="nome_pastor">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Como se processou sua membresia?</label>
+                        <div class="flex flex-wrap gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <!-- AQUI: accent-blue-900 -->
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="membresia" value="Fundador" class="mr-2 w-4 h-4 accent-blue-900"> Fundador</label>
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="membresia" value="Batismo" class="mr-2 w-4 h-4 accent-blue-900"> Batismo</label>
+                            <label class="flex items-center cursor-pointer"><input type="radio" name="membresia" value="Aclamação" class="mr-2 w-4 h-4 accent-blue-900"> Aclamação/Conselho</label>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Função na Igreja</label>
+                        <input type="text" id="funcao_igreja">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profissional e Docs -->
+            <section>
+                <h3 class="section-title flex items-center gap-2">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i> Profissional & Documentos
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div class="md:col-span-12">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Escolaridade</label>
+                        <input type="text" id="escolaridade">
+                    </div>
+                    <div class="md:col-span-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Profissão</label>
+                        <input type="text" id="profissao">
+                    </div>
+                    <div class="md:col-span-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Empresa</label>
+                        <input type="text" id="empresa">
+                    </div>
+                    <div class="md:col-span-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Cargo</label>
+                        <input type="text" id="cargo">
+                    </div>
+                    <div class="md:col-span-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">E-mail</label>
+                        <input type="email" id="email">
+                    </div>
+                    
+                    <div class="md:col-span-4">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">RG</label>
+                        <input type="text" id="rg">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">SSP</label>
+                        <input type="text" id="ssp">
+                    </div>
+                    <div class="md:col-span-5">
+                        <label class="block text-sm font-bold text-gray-700 mb-1">CPF</label>
+                        <input type="text" id="cpf">
+                    </div>
+                </div>
+            </section>
+
+            <div class="pt-8 pb-12 border-t border-gray-200">
+                <!-- AQUI: Botão Principal em Azul (bg-blue-900) -->
+                <button type="button" onclick="finalizarCadastro()" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-5 px-6 rounded-xl shadow-lg flex items-center justify-center gap-3 transition-transform active:scale-95 text-lg uppercase tracking-wide">
+                    <i data-lucide="file-check" class="w-6 h-6"></i> Finalizar e Enviar Ficha
+                </button>
+                <p class="text-center text-sm text-gray-500 mt-4">
+                    Ao clicar, a ficha será gerada em PDF e você poderá enviá-la pelo WhatsApp.
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Funções Auxiliares
+        function getValue(id) { return document.getElementById(id).value.toUpperCase(); }
+        function getRadioValue(name) { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : '___'; }
+        function formatDate(dateString) { 
+            if (!dateString) return "____/____/______";
+            const [year, month, day] = dateString.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        async function finalizarCadastro() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            const nome = getValue('nome');
+            const celular = getValue('celular');
+            const churchPhone = document.getElementById('configPhone').getAttribute('data-phone');
+            const logoImg = document.getElementById('logoIgreja');
+
+            if (!nome || !celular) { 
+                alert("Por favor, preencha o NOME e o CELULAR para continuar."); 
+                return; 
+            }
+
+            // --- CONFIGURAÇÃO DO PDF ---
+            const marginLeft = 20; 
+            let currentY = 20; 
+            const pageWidth = 210;
+            doc.setFont("helvetica", "normal");
+
+            // --- CABEÇALHO ---
+            doc.setFontSize(14); doc.setFont("helvetica", "bold");
+            // Nota: No PDF o texto geralmente é preto para impressão oficial, 
+            // mas se quiser azul, use doc.setTextColor(30, 58, 138);
+            doc.text("Igreja Batista Nacional", pageWidth/2, currentY, {align: "center"}); currentY+=6;
+            
+            doc.setFontSize(10); doc.setFont("helvetica", "italic");
+            doc.text("“Servindo ao Senhor com alegria”", pageWidth/2, currentY, {align: "center"}); currentY+=5;
+            
+            doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+            doc.text("Av. Dom Pedro II, Nº. 2022 – Vila Planalto, Caarapó MS.", pageWidth/2, currentY, {align: "center"}); currentY+=8;
+            
+            doc.setFontSize(11); doc.setFont("helvetica", "bold");
+            doc.text("FICHA DE CADASTRAMENTO DE MEMBROS", pageWidth/2, currentY, {align: "center"}); currentY+=10;
+
+            // --- LOGO NO PDF ---
+            try {
+                if(logoImg.complete && logoImg.naturalHeight !== 0) {
+                    doc.addImage(logoImg, 'PNG', (pageWidth/2)-15, currentY, 30, 30); 
+                    currentY+=35;
+                } else {
+                    currentY+=10;
+                }
+            } catch(e) { 
+                currentY+=10; 
+            }
+
+            // --- LINHAS DA FICHA ---
+            doc.setFontSize(10); doc.setFont("helvetica", "normal");
+
+            // Linha 1
+            doc.text(`NOME: ${nome}`, marginLeft, currentY); 
+            doc.line(marginLeft + 13, currentY+1, 140, currentY+1);
+            doc.text(`SEXO: (${getRadioValue('sexo')})`, 150, currentY); 
+            currentY += 10;
+
+            // Linha 2
+            doc.text(`ENDEREÇO: ${getValue('endereco')}`, marginLeft, currentY); 
+            doc.line(marginLeft + 22, currentY+1, 150, currentY+1);
+            doc.text(`Nº: ${getValue('numero')}`, 155, currentY); 
+            doc.line(162, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            // Linha 3
+            doc.text(`BAIRRO: ${getValue('bairro')}`, marginLeft, currentY); 
+            doc.line(marginLeft + 16, currentY+1, 80, currentY+1);
+            doc.text(`CIDADE: ${getValue('cidade')}`, 85, currentY); 
+            doc.line(100, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            // Linha 4
+            doc.text(`TEL. RES: ${getValue('tel_res')}`, marginLeft, currentY);
+            doc.line(marginLeft + 18, currentY+1, 90, currentY+1);
+            doc.text(`CELULAR: ${celular}`, 95, currentY);
+            doc.line(115, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            // Linha 5
+            doc.text(`DT. NASC: ${formatDate(document.getElementById('nascimento').value)}`, marginLeft, currentY);
+            doc.line(marginLeft + 20, currentY+1, 90, currentY+1);
+            doc.text(`CIDADE NATAL: ${getValue('cidade_natal')}`, 95, currentY);
+            doc.line(125, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            // Linha 6
+            doc.text(`ESTADO CIVIL: ${document.getElementById('estado_civil').value.toUpperCase()}`, marginLeft, currentY);
+            currentY += 10;
+
+            // Linha 7
+            doc.text(`CÔNJUGE: ${getValue('conjuge')}`, marginLeft, currentY);
+            doc.line(marginLeft + 20, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            // Linha 8
+            doc.text(`DATA CASAMENTO: ${formatDate(document.getElementById('data_casamento').value)}`, marginLeft, currentY);
+            doc.line(marginLeft + 35, currentY+1, 100, currentY+1);
+            currentY += 10;
+
+            // Pais
+            doc.text(`PAI: ${getValue('nome_pai')}`, marginLeft, currentY);
+            doc.line(marginLeft + 10, currentY+1, 190, currentY+1);
+            currentY += 8;
+            doc.text(`MÃE: ${getValue('nome_mae')}`, marginLeft, currentY);
+            doc.line(marginLeft + 10, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            // Filhos
+            doc.text("FILHOS:", marginLeft, currentY);
+            const filhos = doc.splitTextToSize(getValue('filhos'), 160);
+            doc.text(filhos, marginLeft + 20, currentY);
+            currentY += (filhos.length * 7) + 5;
+
+            // Eclesiástico
+            doc.text(`DATA BATISMO: ${formatDate(document.getElementById('data_batismo').value)}`, marginLeft, currentY);
+            doc.line(marginLeft + 30, currentY+1, 90, currentY+1);
+            doc.text(`PASTOR: ${getValue('nome_pastor')}`, 95, currentY);
+            doc.line(112, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            doc.text(`MEMBRESIA: ${getRadioValue('membresia').toUpperCase()}`, marginLeft, currentY);
+            currentY += 10;
+            
+            doc.text(`FUNÇÃO: ${getValue('funcao_igreja')}`, marginLeft, currentY);
+            doc.line(marginLeft + 18, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            // Profissional
+            doc.text(`PROFISSÃO: ${getValue('profissao')}`, marginLeft, currentY);
+            doc.line(marginLeft + 25, currentY+1, 190, currentY+1);
+            currentY += 10;
+            
+            doc.text(`EMPRESA: ${getValue('empresa')}`, marginLeft, currentY);
+            doc.line(marginLeft + 20, currentY+1, 190, currentY+1);
+            currentY += 10;
+
+            // Docs
+            doc.text(`RG: ${getValue('rg')}`, marginLeft, currentY);
+            doc.line(marginLeft + 8, currentY+1, 70, currentY+1);
+            doc.text(`CPF: ${getValue('cpf')}`, 80, currentY);
+            doc.line(90, currentY+1, 150, currentY+1);
+            currentY += 10;
+
+            doc.text(`E-MAIL: ${document.getElementById('email').value}`, marginLeft, currentY);
+            doc.line(marginLeft + 15, currentY+1, 190, currentY+1);
+            currentY += 20;
+
+            // Data final
+            const today = new Date();
+            doc.text(`CAARAPÓ-MS, ${today.toLocaleDateString('pt-BR')}`, pageWidth/2, currentY, {align: "center"});
+            
+            // --- NOVA LÓGICA DE COMPARTILHAMENTO / DOWNLOAD ---
+            
+            const fileName = `Ficha_${nome.replace(/\s+/g, '_')}_${new Date().getTime()}.pdf`;
+            const mensagem = `Olá! Segue minha ficha de membro preenchida.\nNome: ${nome}`;
+            
+            // 1. Gera o PDF como um "Blob" (arquivo na memória)
+            const pdfBlob = doc.output('blob');
+            const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+            // 2. Verifica se o navegador/celular suporta compartilhar arquivos
+            if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                navigator.share({
+                    files: [pdfFile],
+                    title: 'Ficha de Membro IBN',
+                    text: mensagem
+                }).then(() => {
+                    console.log('Compartilhamento concluído com sucesso!');
+                }).catch((error) => {
+                    console.error('Erro ao compartilhar ou o usuário cancelou:', error);
+                    // Se der erro ou o usuário cancelar, faz o método antigo de segurança
+                    fallbackDownload(doc, fileName, churchPhone, mensagem);
+                });
+            } else {
+                // 3. Se for PC ou navegador que não suporta compartilhamento, usa o método antigo
+                fallbackDownload(doc, fileName, churchPhone, mensagem);
+            }
+        }
+
+        // Função para o método antigo (Baixar arquivo e abrir link do WhatsApp)
+        function fallbackDownload(doc, fileName, churchPhone, mensagem) {
+            try {
+                doc.save(fileName);
+                
+                setTimeout(() => {
+                    if(confirm("FICHA GERADA!\n\nO PDF foi baixado no seu dispositivo.\n\nClique em 'OK' para abrir o WhatsApp. Lembre-se de anexar o arquivo manualmente na conversa!")) {
+                        window.open(`https://wa.me/${churchPhone}?text=${encodeURIComponent(mensagem + '\n*(Lembre-se de anexar o PDF que foi baixado)*')}`, '_blank');
+                    }
+                }, 800);
+            } catch (err) {
+                alert("Erro ao tentar salvar o PDF. Verifique se o navegador tem permissão.");
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>
